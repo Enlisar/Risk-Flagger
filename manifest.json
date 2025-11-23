@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Risk Flagger",
+  "version": "1.0.0",
+  "description": "Highlights dangerous terms in T&C documents with traffic light coloring and AI-powered risk detection",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["/payment/index.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/utils/text-processor.js",
+        "src/rules/risk-patterns.js",
+        "src/rules/rules-engine.js",
+        "src/content/content-script.js"
+      ],
+      "css": ["styles/injected.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html"
+  }
+}
+

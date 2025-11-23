@@ -1,0 +1,154 @@
+/**
+ * Traffic Light Styling
+ * Injected styles for risk highlighting
+ */
+
+/* Red Risk - High severity */
+.risk-red {
+  background-color: #ff4444 !important;
+  color: #ffff00 !important;
+  font-weight: bold !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  cursor: help !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+}
+
+.risk-red:hover {
+  background-color: #ff6666 !important;
+  box-shadow: 0 0 8px rgba(255, 68, 68, 0.6) !important;
+}
+
+/* Yellow Risk - Medium severity */
+.risk-yellow {
+  background-color: #ffd700 !important;
+  color: #333333 !important;
+  font-weight: 500 !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  cursor: help !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+}
+
+.risk-yellow:hover {
+  background-color: #ffed4e !important;
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* Green - Safe/Neutral */
+.risk-green {
+  background-color: #90ee90 !important;
+  color: #006400 !important;
+  padding: 1px 3px !important;
+  border-radius: 2px !important;
+  cursor: help !important;
+  position: relative !important;
+  opacity: 0.7 !important;
+  transition: all 0.2s ease !important;
+}
+
+.risk-green:hover {
+  opacity: 1 !important;
+  box-shadow: 0 0 4px rgba(144, 238, 144, 0.4) !important;
+}
+
+/* Tooltip Styling */
+.risk-tooltip {
+  position: absolute !important;
+  z-index: 10000 !important;
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  padding: 10px 14px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  max-width: 300px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+  word-wrap: break-word !important;
+}
+
+.risk-tooltip.visible {
+  opacity: 1 !important;
+}
+
+.risk-tooltip::before {
+  content: '' !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 6px solid transparent !important;
+}
+
+.risk-tooltip.top::before {
+  bottom: -12px !important;
+  left: 20px !important;
+  border-top-color: #1a1a1a !important;
+}
+
+.risk-tooltip.bottom::before {
+  top: -12px !important;
+  left: 20px !important;
+  border-bottom-color: #1a1a1a !important;
+}
+
+.risk-tooltip-title {
+  font-weight: bold !important;
+  margin-bottom: 6px !important;
+  color: #ffd700 !important;
+}
+
+.risk-tooltip-reason {
+  margin-bottom: 4px !important;
+}
+
+.risk-tooltip-meta {
+  font-size: 11px !important;
+  color: #aaaaaa !important;
+  margin-top: 6px !important;
+  padding-top: 6px !important;
+  border-top: 1px solid #333333 !important;
+}
+
+.risk-tooltip-confidence {
+  display: inline-block !important;
+  margin-left: 8px !important;
+  padding: 2px 6px !important;
+  background-color: #333333 !important;
+  border-radius: 3px !important;
+  font-size: 11px !important;
+}
+
+/* Loading indicator for AI analysis */
+.risk-analyzing {
+  background-color: #e0e0e0 !important;
+  color: #666666 !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  position: relative !important;
+  animation: pulse 1.5s ease-in-out infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Prevent highlighting extension's own elements */
+.risk-tooltip,
+.risk-tooltip * {
+  background-color: transparent !important;
+}
+
+
+
+
+
